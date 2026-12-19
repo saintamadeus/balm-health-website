@@ -1,0 +1,186 @@
+diff --git a/src/build/build.ts b/src/build/build.ts
+index 84b1278..9f83b5d 100644
+--- a/src/build/build.ts
++++ b/src/build/build.ts
+@@ -56,6 +56,14 @@ export function stripComments(html: string): string {
+   return html.replace(/[ \t]*<!--[\s\S]*?-->[ \t]*\n?/g, "");
+ }
+ 
++/**
++ * Makes every local link and image start from the site root (/about.html instead of about.html).
++ * Used for the 404 page, which Netlify can show at any address, even /programs/old-page.
++ */
++export function rootLinks(html: string): string {
++  return html.replace(/(\s(?:href|src)=")(?!https?:|mailto:|tel:|sms:|data:|#|\/)/g, "$1/");
++}
++
+ /** Short fingerprint of a file's contents, used to make browsers fetch a fresh copy after a change. */
+ function fingerprint(content: string | Buffer): string {
+   return createHash("sha256").update(content).digest("hex").slice(0, 10);
+@@ -98,7 +106,8 @@ async function buildPages(outDir: string, versions: Record<string, string>): Pro
+       stripComments(body) +
+       footer(meta.nav) +
+       "\n</body>\n</html>\n";
+-    await writeFile(join(outDir, file), addAssetVersions(html, versions), "utf8");
++    const versioned = addAssetVersions(html, versions);
++    await writeFile(join(outDir, file), file === "404.html" ? rootLinks(versioned) : versioned, "utf8");
+     pages.push({ file, meta });
+   }
+   return pages;
+@@ -156,7 +165,7 @@ export async function findBrokenLinks(outDir: string): Promise<string[]> {
+     for (const [, attr, url] of text.matchAll(/\s(href|src)="([^"]*)"/g)) {
+       if (!url || /^(https?:|mailto:|tel:|data:|sms:)/.test(url)) continue;
+       const [pathAndQuery = "", frag] = url.split("#");
+-      const path = pathAndQuery.split("?")[0] ?? "";
++      const path = (pathAndQuery.split("?")[0] ?? "").replace(/^\/+/, "");
+       const target = path || f;
+       if (path && !existsSync(join(outDir, path))) {
+         problems.push(`${f}: ${attr}="${url}" — file not found`);
+diff --git a/src/client/main.ts b/src/client/main.ts
+index 7201f71..92bf412 100644
+--- a/src/client/main.ts
++++ b/src/client/main.ts
+@@ -23,8 +23,7 @@
+     Array.from(scope.querySelectorAll<T>(sel));
+ 
+   document.addEventListener("DOMContentLoaded", () => {
+-    let currentRef = ""; 
+-    
++    let currentRef = "";
+     safely("reveal", () => {
+ 
+       if (window.CSS && CSS.supports("animation-timeline: view()")) {
+@@ -361,19 +360,19 @@
+           errorFor(input)?.classList.remove("show");
+         };
+         // A green tick once a field is filled in correctly (CSS draws it).
+-      const markValid = (input: Field): void => {
+-        if (!(input instanceof HTMLInputElement) || ["hidden", "checkbox", "radio"].includes(input.type)) return;
+-        const value = input.value.trim();
+-        const ok = value !== "" && (input.type !== "email" || EMAIL.test(value)) && input.checkValidity();
+-        input.classList.toggle("is-valid", ok);
+-      };
+-      $$<Field>("input, textarea, select", form).forEach((i) => {
+-        i.addEventListener("input", () => {
+-          clearErr(i);
+-          markValid(i);
++        const markValid = (input: Field): void => {
++          if (!(input instanceof HTMLInputElement) || ["hidden", "checkbox", "radio"].includes(input.type)) return;
++          const value = input.value.trim();
++          const ok = value !== "" && (input.type !== "email" || EMAIL.test(value)) && input.checkValidity();
++          input.classList.toggle("is-valid", ok);
++        };
++        $$<Field>("input, textarea, select", form).forEach((i) => {
++          i.addEventListener("input", () => {
++            clearErr(i);
++            markValid(i);
++          });
++          if (i instanceof HTMLInputElement && i.value && !i.readOnly) markValid(i);
+         });
+-        if (i instanceof HTMLInputElement && i.value && !i.readOnly) markValid(i);
+-      });
+ 
+         const setStatus = (kind: "pending" | "success" | "error", text: string): void => {
+           if (!statusEl) return;
+@@ -420,9 +419,23 @@
+               const keepVal = keep?.value;
+               form.reset();
+               if (keep && keepVal !== undefined) keep.value = keepVal;
++              $$<HTMLInputElement>("input[data-today]", form).forEach((d) => {
++                d.value = d.max;
++              });
++              $$<Field>("input, textarea, select", form).forEach((i) => {
++                i.classList.remove("is-valid");
++                if (i instanceof HTMLInputElement && i.value && !i.readOnly) markValid(i);
++              });
+             })
+             .catch(() => {
+-              setStatus("error", "That didn’t go through. Please try again, or email thebalmhealthinitiative@gmail.com.");
++              const mail = document.querySelector<HTMLAnchorElement>('a[href^="mailto:"]');
++              const address = mail ? mail.href.replace(/^mailto:/, "").split("?")[0] : "";
++              setStatus(
++                "error",
++                address
++                  ? `That didn’t go through. Please try again, or email ${address}.`
++                  : "That didn’t go through. Please try again.",
++              );
+             })
+             .finally(() => {
+               if (submitBtn) submitBtn.disabled = false;
+diff --git a/tests/browser/interactions.spec.ts b/tests/browser/interactions.spec.ts
+index b42a715..1caddc8 100644
+--- a/tests/browser/interactions.spec.ts
++++ b/tests/browser/interactions.spec.ts
+@@ -1,5 +1,6 @@
+ /** Clicks through the interactive parts the way a visitor would. */
+ import { expect, test } from "@playwright/test";
++import { EMAIL } from "../../src/build/config.js";
+ 
+ test("OPTRTE steps switch with a click and with arrow keys", async ({ page }) => {
+   await page.goto("/index.html");
+@@ -80,3 +81,33 @@ test("WhatsApp button floats on Get Help with a message ready to send", async ({
+   await expect(wa).toBeVisible();
+   await expect(wa).toHaveAttribute("href", /^https:\/\/wa\.me\/234\d+\?text=/);
+ });
++
++test("after a gift form is sent, it is clean and ready again", async ({ page }) => {
++  await page.route("/", (route) =>
++    route.request().method() === "POST" ? route.fulfill({ status: 200, body: "ok" }) : route.continue(),
++  );
++  await page.goto("/donate.html");
++  const date = await page.locator("#g-date").inputValue();
++  const ref = await page.locator("#g-ref").inputValue();
++  await page.locator("#g-name").fill("Ade Test");
++  await page.locator("#g-email").fill("ade@example.com");
++  await page.locator("#g-amount").fill("5000");
++  await page.locator('form[name="gift-confirmation"] button[type="submit"]').click();
++  await expect(page.locator("[data-form-status]")).toHaveClass(/success/);
++  await expect(page.locator("#g-name")).toHaveValue("");
++  await expect(page.locator("#g-name")).not.toHaveClass(/is-valid/);
++  await expect(page.locator("#g-date")).toHaveValue(date);
++  await expect(page.locator("#g-ref")).toHaveValue(ref);
++});
++
++test("if sending fails, the visitor is told which email to use", async ({ page }) => {
++  await page.route("/", (route) =>
++    route.request().method() === "POST" ? route.fulfill({ status: 500, body: "" }) : route.continue(),
++  );
++  await page.goto("/contact.html");
++  await page.locator("#name").fill("Ade Test");
++  await page.locator("#email").fill("ade@example.com");
++  await page.locator("#message").fill("Hello there");
++  await page.locator('form[name="contact"] button[type="submit"]').click();
++  await expect(page.locator("[data-form-status]")).toContainText(EMAIL);
++});
+diff --git a/tests/site.test.ts b/tests/site.test.ts
+index 7c9b79a..a7be116 100644
+--- a/tests/site.test.ts
++++ b/tests/site.test.ts
+@@ -31,6 +31,16 @@ describe("the whole site", () => {
+     assert.deepEqual(await findBrokenLinks(out), []);
+   });
+ 
++  test("the 404 page works at any address, so its links and files start from the site root", () => {
++    const text = html.get("404.html") ?? "";
++    const local = Array.from(text.matchAll(/\s(?:href|src)="([^"]*)"/g), (m) => m[1]!).filter(
++      (url) => !/^(https?:|mailto:|tel:|sms:|data:|#)/.test(url),
++    );
++    assert.ok(local.length > 10, "404 page has too few links to check");
++    for (const url of local) assert.ok(url.startsWith("/"), `404.html: "${url}" breaks at /some/old/page`);
++    assert.ok(!(html.get("about.html") ?? "").includes('href="/about.html"'), "only the 404 page should change");
++  });
++
+   test("every menu link points at a real page", () => {
+     for (const item of NAV) assert.ok(html.has(item.href), `menu links to missing ${item.href}`);
+   });
+@@ -92,8 +102,8 @@ describe("every page", () => {
+ 
+   test("loads CSS and JS with a fingerprint so updates show up straight away", () => {
+     for (const [file, text] of html) {
+-      assert.match(text, /href="assets\/css\/style\.css\?v=[0-9a-f]{10}"/, file);
+-      assert.match(text, /src="assets\/js\/main\.js\?v=[0-9a-f]{10}"/, file);
++      assert.match(text, /href="\/?assets\/css\/style\.css\?v=[0-9a-f]{10}"/, file);
++      assert.match(text, /src="\/?assets\/js\/main\.js\?v=[0-9a-f]{10}"/, file);
+     }
+   });
+ 

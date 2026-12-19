@@ -23,8 +23,7 @@
     Array.from(scope.querySelectorAll<T>(sel));
 
   document.addEventListener("DOMContentLoaded", () => {
-    let currentRef = ""; 
-    
+    let currentRef = "";
     safely("reveal", () => {
 
       if (window.CSS && CSS.supports("animation-timeline: view()")) {
@@ -361,19 +360,19 @@
           errorFor(input)?.classList.remove("show");
         };
         // A green tick once a field is filled in correctly (CSS draws it).
-      const markValid = (input: Field): void => {
-        if (!(input instanceof HTMLInputElement) || ["hidden", "checkbox", "radio"].includes(input.type)) return;
-        const value = input.value.trim();
-        const ok = value !== "" && (input.type !== "email" || EMAIL.test(value)) && input.checkValidity();
-        input.classList.toggle("is-valid", ok);
-      };
-      $$<Field>("input, textarea, select", form).forEach((i) => {
-        i.addEventListener("input", () => {
-          clearErr(i);
-          markValid(i);
+        const markValid = (input: Field): void => {
+          if (!(input instanceof HTMLInputElement) || ["hidden", "checkbox", "radio"].includes(input.type)) return;
+          const value = input.value.trim();
+          const ok = value !== "" && (input.type !== "email" || EMAIL.test(value)) && input.checkValidity();
+          input.classList.toggle("is-valid", ok);
+        };
+        $$<Field>("input, textarea, select", form).forEach((i) => {
+          i.addEventListener("input", () => {
+            clearErr(i);
+            markValid(i);
+          });
+          if (i instanceof HTMLInputElement && i.value && !i.readOnly) markValid(i);
         });
-        if (i instanceof HTMLInputElement && i.value && !i.readOnly) markValid(i);
-      });
 
         const setStatus = (kind: "pending" | "success" | "error", text: string): void => {
           if (!statusEl) return;
@@ -420,9 +419,23 @@
               const keepVal = keep?.value;
               form.reset();
               if (keep && keepVal !== undefined) keep.value = keepVal;
+              $$<HTMLInputElement>("input[data-today]", form).forEach((d) => {
+                d.value = d.max;
+              });
+              $$<Field>("input, textarea, select", form).forEach((i) => {
+                i.classList.remove("is-valid");
+                if (i instanceof HTMLInputElement && i.value && !i.readOnly) markValid(i);
+              });
             })
             .catch(() => {
-              setStatus("error", "That didn’t go through. Please try again, or email thebalmhealthinitiative@gmail.com.");
+              const mail = document.querySelector<HTMLAnchorElement>('a[href^="mailto:"]');
+              const address = mail ? mail.href.replace(/^mailto:/, "").split("?")[0] : "";
+              setStatus(
+                "error",
+                address
+                  ? `That didn’t go through. Please try again, or email ${address}.`
+                  : "That didn’t go through. Please try again.",
+              );
             })
             .finally(() => {
               if (submitBtn) submitBtn.disabled = false;

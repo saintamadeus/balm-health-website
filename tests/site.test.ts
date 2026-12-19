@@ -31,6 +31,16 @@ describe("the whole site", () => {
     assert.deepEqual(await findBrokenLinks(out), []);
   });
 
+  test("the 404 page works at any address, so its links and files start from the site root", () => {
+    const text = html.get("404.html") ?? "";
+    const local = Array.from(text.matchAll(/\s(?:href|src)="([^"]*)"/g), (m) => m[1]!).filter(
+      (url) => !/^(https?:|mailto:|tel:|sms:|data:|#)/.test(url),
+    );
+    assert.ok(local.length > 10, "404 page has too few links to check");
+    for (const url of local) assert.ok(url.startsWith("/"), `404.html: "${url}" breaks at /some/old/page`);
+    assert.ok(!(html.get("about.html") ?? "").includes('href="/about.html"'), "only the 404 page should change");
+  });
+
   test("every menu link points at a real page", () => {
     for (const item of NAV) assert.ok(html.has(item.href), `menu links to missing ${item.href}`);
   });
@@ -92,8 +102,8 @@ describe("every page", () => {
 
   test("loads CSS and JS with a fingerprint so updates show up straight away", () => {
     for (const [file, text] of html) {
-      assert.match(text, /href="assets\/css\/style\.css\?v=[0-9a-f]{10}"/, file);
-      assert.match(text, /src="assets\/js\/main\.js\?v=[0-9a-f]{10}"/, file);
+      assert.match(text, /href="\/?assets\/css\/style\.css\?v=[0-9a-f]{10}"/, file);
+      assert.match(text, /src="\/?assets\/js\/main\.js\?v=[0-9a-f]{10}"/, file);
     }
   });
 

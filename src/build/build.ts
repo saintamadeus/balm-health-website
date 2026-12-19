@@ -56,6 +56,14 @@ export function stripComments(html: string): string {
   return html.replace(/[ \t]*<!--[\s\S]*?-->[ \t]*\n?/g, "");
 }
 
+/**
+ * Makes every local link and image start from the site root (/about.html instead of about.html).
+ * Used for the 404 page, which Netlify can show at any address, even /programs/old-page.
+ */
+export function rootLinks(html: string): string {
+  return html.replace(/(\s(?:href|src)=")(?!https?:|mailto:|tel:|sms:|data:|#|\/)/g, "$1/");
+}
+
 /** Short fingerprint of a file's contents, used to make browsers fetch a fresh copy after a change. */
 function fingerprint(content: string | Buffer): string {
   return createHash("sha256").update(content).digest("hex").slice(0, 10);
@@ -98,7 +106,8 @@ async function buildPages(outDir: string, versions: Record<string, string>): Pro
       stripComments(body) +
       footer(meta.nav) +
       "\n</body>\n</html>\n";
-    await writeFile(join(outDir, file), addAssetVersions(html, versions), "utf8");
+    const versioned = addAssetVersions(html, versions);
+    await writeFile(join(outDir, file), file === "404.html" ? rootLinks(versioned) : versioned, "utf8");
     pages.push({ file, meta });
   }
   return pages;
@@ -156,7 +165,7 @@ export async function findBrokenLinks(outDir: string): Promise<string[]> {
     for (const [, attr, url] of text.matchAll(/\s(href|src)="([^"]*)"/g)) {
       if (!url || /^(https?:|mailto:|tel:|data:|sms:)/.test(url)) continue;
       const [pathAndQuery = "", frag] = url.split("#");
-      const path = pathAndQuery.split("?")[0] ?? "";
+      const path = (pathAndQuery.split("?")[0] ?? "").replace(/^\/+/, "");
       const target = path || f;
       if (path && !existsSync(join(outDir, path))) {
         problems.push(`${f}: ${attr}="${url}" — file not found`);
