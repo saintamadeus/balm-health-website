@@ -1,4 +1,4 @@
-import { EMAIL, FACEBOOK, NAV, ORG, PHONE, PHONE_TEL, SITE, whatsappLink } from "./config.js";
+import { EMAIL, FACEBOOK, INSTAGRAM, NAV, ORG, PHONE, PHONE_TEL, SITE, whatsappLink } from "./config.js";
 import { icon } from "./icons.js";
 
 /** A page's settings, from its file in src/pages/. */
@@ -118,6 +118,8 @@ export function footer(active: string): string {
           <li><a href="${whatsappLink()}" rel="noopener">${icon("whatsapp")} WhatsApp us</a></li>
           <li><a href="mailto:${EMAIL}">${icon("mail")} ${EMAIL}</a></li>${
             FACEBOOK ? `\n          <li><a href="${FACEBOOK}" rel="noopener">${icon("facebook")} Facebook</a></li>` : ""
+          }${
+            INSTAGRAM ? `\n          <li><a href="${INSTAGRAM}" rel="noopener">${icon("instagram")} Instagram</a></li>` : ""
           }
         </ul>
         <p class="reg-line">Incorporated Trustees of The Balm Health Initiative and Social Interventions (TBHISI) &middot; CAC RN 9000092 &middot; <a href="financial-transparency.html">Registration &amp; compliance</a></p>
@@ -163,6 +165,8 @@ ${giveBar}
 }
 
 /** Structured data for Google about the organisation. Added to the home page only. */
+const SOCIAL = [FACEBOOK, INSTAGRAM].filter(Boolean);
+
 export function orgJsonLd(): string {
   const data = {
     "@context": "https://schema.org",
@@ -192,7 +196,7 @@ export function orgJsonLd(): string {
       availableLanguage: "English",
     },
     areaServed: { "@type": "Country", name: "Nigeria" },
-    ...(FACEBOOK ? { sameAs: [FACEBOOK] } : {}),
+    ...(SOCIAL.length ? { sameAs: SOCIAL } : {}),
     identifier: [
       { "@type": "PropertyValue", propertyID: "CAC", value: "RN 9000092" },
       { "@type": "PropertyValue", propertyID: "SCUML", value: "SC 281404687" },

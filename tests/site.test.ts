@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 import { build, findBrokenLinks, type Page } from "../src/build/build.js";
-import { NAV, SITE } from "../src/build/config.js";
+import { FACEBOOK, INSTAGRAM, NAV, SITE } from "../src/build/config.js";
 
 let out = "";
 let pages: Page[] = [];
@@ -186,7 +186,14 @@ describe("help and contact details", () => {
       assert.match(footer, /href="tel:/, `${file}: footer phone`);
       assert.match(footer, /href="https:\/\/wa\.me\//, `${file}: footer WhatsApp`);
       assert.match(footer, /href="mailto:/, `${file}: footer email`);
+      if (FACEBOOK) assert.ok(footer.includes(`href="${FACEBOOK}"`), `${file}: footer Facebook`);
+      if (INSTAGRAM) assert.ok(footer.includes(`href="${INSTAGRAM}"`), `${file}: footer Instagram`);
     }
+  });
+
+  test("Google is told about our Facebook and Instagram pages", () => {
+    const home = html.get("index.html") ?? "";
+    for (const link of [FACEBOOK, INSTAGRAM].filter(Boolean)) assert.ok(home.includes(`"${link}"`), link);
   });
 
   test("the floating WhatsApp button is on Get Help and Contact only", () => {
