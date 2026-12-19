@@ -16,7 +16,7 @@ The official website of **The Balm Health Initiative and Social Intervention (TB
 You need [Node.js](https://nodejs.org) 20 or newer and [Git](https://git-scm.com).
 
 ```bash
-git clone https://github.com/saintamadeus/balm-health-website.git
+git clone https://github.com/thebalmHI/balm-health-website.git
 cd balm-health-website
 npm install
 npm start
