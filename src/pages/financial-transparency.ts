@@ -1,8 +1,10 @@
-title: Registration & Financial Transparency | The Balm NGO Nigeria
-description: CAC, SCUML and TIN registration for The Balm Health Initiative, with scans of the real certificates, how we handle money, and when our first financial report will be published.
-nav: transparency
----
-<main id="main">
+import { page, icon } from "../build/page.js";
+
+export default page({
+  title: "Registration & Financial Transparency | The Balm NGO Nigeria",
+  description: "CAC, SCUML and TIN registration for The Balm Health Initiative, with scans of the real certificates, how we handle money, and when our first financial report will be published.",
+  nav: "transparency",
+  body: `<main id="main">
   <div class="page-hero">
     <div class="container">
       <p class="crumb"><a href="index.html">Home</a> &rsaquo; Transparency</p>
@@ -26,9 +28,9 @@ nav: transparency
         <table class="tbl">
           <thead><tr><th>Registration</th><th>Reference</th><th>Status</th></tr></thead>
           <tbody>
-            <tr><td>Corporate Affairs Commission (CAC) &mdash; Incorporated Trustees</td><td>RN 9000092</td><td><span class="pill pill-done">{{icon:check}} Done &middot; 17 Nov 2025</span></td></tr>
-            <tr><td>Special Control Unit Against Money Laundering (SCUML)</td><td>RN SC 281404687</td><td><span class="pill pill-done">{{icon:check}} Done &middot; 18 Dec 2025</span></td></tr>
-            <tr><td>Tax Identification Number (TIN)</td><td>33699195-0001</td><td><span class="pill pill-done">{{icon:check}} Done</span></td></tr>
+            <tr><td>Corporate Affairs Commission (CAC) &mdash; Incorporated Trustees</td><td>RN 9000092</td><td><span class="pill pill-done">${icon("check")} Done &middot; 17 Nov 2025</span></td></tr>
+            <tr><td>Special Control Unit Against Money Laundering (SCUML)</td><td>RN SC 281404687</td><td><span class="pill pill-done">${icon("check")} Done &middot; 18 Dec 2025</span></td></tr>
+            <tr><td>Tax Identification Number (TIN)</td><td>33699195-0001</td><td><span class="pill pill-done">${icon("check")} Done</span></td></tr>
             <tr><td>Audited annual financial statement</td><td>&mdash;</td><td><span class="pill pill-none">Not yet available</span></td></tr>
             <tr><td>State &amp; local government approvals</td><td>&mdash;</td><td><span class="pill pill-prog">In progress</span></td></tr>
           </tbody>
@@ -46,7 +48,7 @@ nav: transparency
       </div>
       <div class="grid g2 rv-stagger" style="max-width:860px;margin:0 auto">
         <div class="cert" data-lightbox tabindex="0" role="button">
-          <span class="zoom">{{icon:zoom}}</span>
+          <span class="zoom">${icon("zoom")}</span>
           <img src="assets/images/cac_certificate.jpg" alt="Certificate of Incorporation from the Corporate Affairs Commission of Nigeria, Registration Number 9000092, for The Balm Health Initiative and Social Interventions, issued 17 November 2025" width="1000" height="1209" loading="lazy">
           <div class="cert-body">
             <p class="t">CAC Certificate of Incorporation</p>
@@ -54,7 +56,7 @@ nav: transparency
           </div>
         </div>
         <div class="cert" data-lightbox tabindex="0" role="button">
-          <span class="zoom">{{icon:zoom}}</span>
+          <span class="zoom">${icon("zoom")}</span>
           <img src="assets/images/scuml_certificate.jpg" alt="SCUML Certificate of Registration from the Special Control Unit Against Money Laundering under the EFCC, Registration Number SC 281404687, issued 18 December 2025" width="1000" height="827" loading="lazy">
           <div class="cert-body">
             <p class="t">SCUML Certificate of Registration</p>
@@ -103,13 +105,13 @@ nav: transparency
           <span class="kicker">Our only bank account</span>
           <h2>Give directly</h2>
           <p>This is the only account we use. If anyone asks you to pay into a different or personal account in our name, please don&rsquo;t &mdash; and <a href="contact.html">let us know</a>.</p>
-          <a class="btn btn-primary" href="donate.html">How to give {{icon:arrow}}</a>
+          <a class="btn btn-primary" href="donate.html">How to give ${icon("arrow")}</a>
         </div>
         <div class="bank rv">
-          <h3 class="mt0">{{icon:bank}} Bank details</h3>
+          <h3 class="mt0">${icon("bank")} Bank details</h3>
           <dl>
             <div><dt>Account name</dt><dd>The Balm Health Initiative and Social Interventions (TBHISI)</dd></div>
-            <div><dt>Account number</dt><dd class="acct">1312023013 <button type="button" class="copy-btn" data-copy="1312023013">{{icon:copy}} <span>Copy</span></button></dd></div>
+            <div><dt>Account number</dt><dd class="acct">1312023013 <button type="button" class="copy-btn" data-copy="1312023013">${icon("copy")} <span>Copy</span></button></dd></div>
             <div><dt>Bank</dt><dd>Zenith Bank PLC</dd></div>
           </dl>
         </div>
@@ -117,3 +119,5 @@ nav: transparency
     </div>
   </section>
 </main>
+`,
+});

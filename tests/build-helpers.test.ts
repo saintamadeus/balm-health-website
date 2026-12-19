@@ -2,64 +2,68 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
-import { addAssetVersions, parsePage, stripComments } from "../src/build/build.js";
-import { PHONE, whatsappLink, WHATSAPP } from "../src/build/config.js";
-import { icon } from "../src/build/icons.js";
-import { art, expandShortcodes } from "../src/build/shortcodes.js";
+import { mkdtemp, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { pathToFileURL } from "node:url";
 
-test("parsePage reads the settings and the body", () => {
-  const { meta, body } = parsePage("x.html", "title: Hello\ndescription: A page\nnav: about\n---\n<main>Hi</main>\n");
-  assert.equal(meta.title, "Hello");
-  assert.equal(meta.description, "A page");
-  assert.equal(meta.nav, "about");
-  assert.equal(meta.robots, "index, follow");
-  assert.equal(body, "<main>Hi</main>\n");
+import { addAssetVersions, loadPage, stripComments } from "../src/build/build.js";
+import { PHONE_TEL, whatsappLink, WHATSAPP } from "../src/build/config.js";
+import { art, icon, scene, tel, whatsapp } from "../src/build/page.js";
+
+const PAGE_KIT = join(import.meta.dirname, "..", "src", "build", "page.ts");
+
+/** Writes a throwaway page file and loads it the way the build does. */
+async function tryPage(source: string) {
+  const dir = await mkdtemp(join(tmpdir(), "balm-page-"));
+  const path = join(dir, "sample.ts");
+  await writeFile(path, source.replace("PAGE_KIT", pathToFileURL(PAGE_KIT).href), "utf8");
+  return loadPage(path);
+}
+
+test("loadPage reads a page file and names the HTML after it", async () => {
+  const p = await tryPage(
+    'import { page } from "PAGE_KIT";\nexport default page({ title: "Hello", description: "A page", nav: "about", body: "<main>Hi</main>" });',
+  );
+  assert.equal(p.file, "sample.html");
+  assert.equal(p.meta.title, "Hello");
+  assert.equal(p.meta.nav, "about");
+  assert.equal(p.meta.robots, "index, follow");
+  assert.equal(p.body, "<main>Hi</main>");
 });
 
-test("parsePage handles Windows line endings", () => {
-  const { meta, body } = parsePage("x.html", "title: Hello\r\ndescription: A page\r\n---\r\n<main></main>\r\n");
-  assert.equal(meta.title, "Hello");
-  assert.equal(body, "<main></main>\n");
-});
-
-test("parsePage explains what is wrong with a broken page", () => {
-  assert.throws(() => parsePage("x.html", "title: Hello\n<main></main>"), /missing the "---" line/);
-  assert.throws(() => parsePage("x.html", "description: no title\n---\n"), /missing "title:"/);
-  assert.throws(() => parsePage("x.html", "title: A\ndescription: B\nnot a setting\n---\n"), /key: value/);
+test("loadPage explains what is wrong with a broken page", async () => {
+  await assert.rejects(tryPage("export const x = 1;"), /needs "export default page/);
+  await assert.rejects(
+    tryPage('export default { title: "", description: "A", nav: "about", body: "x" };'),
+    /"title" is empty/,
+  );
 });
 
 test("icon() draws a known icon and refuses an unknown one", () => {
   assert.match(icon("heart"), /^<svg class="icon icon-heart" viewBox="0 0 24 24" aria-hidden="true">/);
-  assert.throws(() => icon("hart"), /Unknown icon "hart"/);
+  assert.throws(() => icon("hart" as never), /Unknown icon "hart"/);
 });
 
-test("art() only accepts the four brand colours", () => {
+test("art() draws a coloured panel with a label", () => {
   assert.match(art("green", "bed", "Label"), /art-green.*frame-label">Label/s);
-  assert.throws(() => art("purple", "bed"), /Unknown art colour/);
 });
 
 test("scenes draw a known picture with a description, and refuse unknown names", () => {
-  const out = expandShortcodes("{{scene:basket:Ongoing}}");
+  const out = scene("basket", "Ongoing");
   assert.match(out, /<svg viewBox="0 0 400 300"[^>]*role="img" aria-label="Drawing of/);
   assert.match(out, /frame-label">Ongoing</);
-  assert.throws(() => expandShortcodes("{{scene:garden}}"), /Unknown scene "garden"/);
+  assert.throws(() => scene("garden" as never), /Unknown scene "garden"/);
 });
 
-test("shortcodes expand contact details from config", () => {
-  const out = expandShortcodes('<a href="{{tel}}">{{phone}}</a> <a href="{{whatsapp}}">WA</a>');
-  assert.ok(out.includes(PHONE));
-  assert.ok(out.includes(`https://wa.me/${WHATSAPP}`));
+test("contact details come from config", () => {
+  assert.equal(tel, `tel:${PHONE_TEL}`);
+  assert.ok(whatsapp().startsWith(`https://wa.me/${WHATSAPP}`));
 });
 
 test("WhatsApp links carry a ready-typed message, safely encoded", () => {
   assert.equal(whatsappLink("Hi & thanks"), `https://wa.me/${WHATSAPP}?text=Hi%20%26%20thanks`);
-  const out = expandShortcodes('<a href="{{whatsapp:Hello, I need help}}">');
-  assert.ok(out.includes("?text=Hello%2C%20I%20need%20help"));
-});
-
-test("an unknown or misspelt shortcode stops the build", () => {
-  assert.throws(() => expandShortcodes("{{phnoe}}"), /Unknown shortcode \{\{phnoe\}\}/);
-  assert.throws(() => expandShortcodes("{{icon:nope}}"), /Unknown icon/);
+  assert.ok(whatsapp("Hello, I need help").includes("?text=Hello%2C%20I%20need%20help"));
 });
 
 test("stripComments removes editing notes", () => {

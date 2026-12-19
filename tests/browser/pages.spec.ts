@@ -3,7 +3,9 @@ import { readdirSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
-const PAGES = readdirSync("src/pages").filter((f) => f.endsWith(".html"));
+const PAGES = readdirSync("src/pages")
+  .filter((f) => f.endsWith(".ts"))
+  .map((f) => f.replace(/\.ts$/, ".html"));
 
 for (const page of PAGES) {
   test.describe(page, () => {

@@ -1,8 +1,10 @@
-title: Privacy Policy | The Balm Health Initiative Nigeria
-description: How The Balm Health Initiative and Social Intervention collects, uses and protects your personal information.
-nav: legal
----
-<main id="main">
+import { page, email, mailto, phone } from "../build/page.js";
+
+export default page({
+  title: "Privacy Policy | The Balm Health Initiative Nigeria",
+  description: "How The Balm Health Initiative and Social Intervention collects, uses and protects your personal information.",
+  nav: "legal",
+  body: `<main id="main">
   <div class="page-hero">
     <div class="container">
       <p class="crumb"><a href="index.html">Home</a> &rsaquo; Privacy</p>
@@ -46,7 +48,9 @@ nav: legal
       <p>You can ask to see, correct or delete the information we hold about you, or to stop receiving emails. Use the details on our <a href="contact.html">Contact page</a>.</p>
 
       <h2>Contact</h2>
-      <p>Privacy questions: <a href="{{mailto}}">{{email}}</a> or {{phone}}.</p>
+      <p>Privacy questions: <a href="${mailto}">${email}</a> or ${phone}.</p>
     </div>
   </section>
 </main>
+`,
+});
