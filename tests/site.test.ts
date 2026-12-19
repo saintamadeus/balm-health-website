@@ -191,6 +191,12 @@ describe("help and contact details", () => {
     }
   });
 
+  test("the Contact page lists our Facebook and Instagram pages", () => {
+    const contact = html.get("contact.html") ?? "";
+    const main = contact.slice(contact.indexOf("<main"), contact.indexOf("</main>"));
+    for (const link of [FACEBOOK, INSTAGRAM].filter(Boolean)) assert.ok(main.includes(`href="${link}"`), link);
+  });
+
   test("Google is told about our Facebook and Instagram pages", () => {
     const home = html.get("index.html") ?? "";
     for (const link of [FACEBOOK, INSTAGRAM].filter(Boolean)) assert.ok(home.includes(`"${link}"`), link);

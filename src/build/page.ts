@@ -13,7 +13,7 @@
  * TypeScript checks the names: a wrong icon, scene, colour or menu item is an error
  * before the site is even built.
  */
-import { EMAIL, PHONE, PHONE_TEL, whatsappLink } from "./config.js";
+import { EMAIL, FACEBOOK, INSTAGRAM, PHONE, PHONE_TEL, whatsappLink } from "./config.js";
 import { icon, type IconName } from "./icons.js";
 
 export { icon } from "./icons.js";
@@ -44,6 +44,15 @@ export const phone = PHONE;
 export const tel = `tel:${PHONE_TEL}`;
 export const email = EMAIL;
 export const mailto = `mailto:${EMAIL}`;
+
+/** Links to our Facebook and Instagram pages, one per line. Empty if neither is set in config.ts. */
+export function socialLinks(): string {
+  const links = [
+    FACEBOOK ? `<a href="${attr(FACEBOOK)}" rel="noopener">${icon("facebook")} Facebook</a>` : "",
+    INSTAGRAM ? `<a href="${attr(INSTAGRAM)}" rel="noopener">${icon("instagram")} Instagram</a>` : "",
+  ].filter(Boolean);
+  return links.join("<br>");
+}
 
 /** A WhatsApp link, with a message already typed in if one is given. Safe to put inside href="". */
 export function whatsapp(message = ""): string {
