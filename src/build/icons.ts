@@ -1,4 +1,4 @@
-/** SVG paths for every icon used with {{icon:NAME}} or {{art:COLOUR:NAME}}. */
+/** SVG paths for every icon on the site. Use them in pages with icon("name"). */
 export const ICON_PATHS = {
   heart: '<path d="M20.8 8.6c0-2.6-2.1-4.6-4.6-4.6-1.6 0-3.1.9-3.9 2.2-.8-1.3-2.3-2.2-3.9-2.2-2.6 0-4.6 2.1-4.6 4.6 0 5.4 8.5 10.4 8.5 10.4s8.5-5 8.5-10.4Z"/>',
   pulse: '<path d="M20.8 8.6c0-2.6-2.1-4.6-4.6-4.6-1.6 0-3.1.9-3.9 2.2-.8-1.3-2.3-2.2-3.9-2.2-2.6 0-4.6 2.1-4.6 4.6 0 5.4 8.5 10.4 8.5 10.4s8.5-5 8.5-10.4Z"/><path d="M2.5 12h3l2-3 3 6 2-3h9"/>',
@@ -49,7 +49,7 @@ export function isIconName(name: string): name is IconName {
 }
 
 /** An inline SVG icon. Throws on an unknown name so typos fail the build. */
-export function icon(name: string, cls = "icon", extra = ""): string {
-  if (!isIconName(name)) throw new Error(`Unknown icon "${name}". Add it to src/build/icons.ts.`);
+export function icon(name: IconName, cls = "icon", extra = ""): string {
+  if (!isIconName(name as string)) throw new Error(`Unknown icon "${name}". Add it to src/build/icons.ts.`);
   return `<svg class="${cls} icon-${name}${extra ? " " + extra : ""}" viewBox="0 0 24 24" aria-hidden="true">${ICON_PATHS[name]}</svg>`;
 }

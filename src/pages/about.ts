@@ -1,8 +1,10 @@
-title: About Us | Mission, Vision & B.A.L.M Values | The Balm Health Initiative
-description: Who we are: a registered health and social intervention NGO in Ota, Ogun State, improving health and wellbeing for vulnerable people across Nigeria. Our mission, vision and values.
-nav: about
----
-<main id="main">
+import { page, icon } from "../build/page.js";
+
+export default page({
+  title: "About Us | Mission, Vision & B.A.L.M Values | The Balm Health Initiative",
+  description: "Who we are: a registered health and social intervention NGO in Ota, Ogun State, improving health and wellbeing for vulnerable people across Nigeria. Our mission, vision and values.",
+  nav: "about",
+  body: `<main id="main">
   <div class="page-hero">
     <div class="container">
       <p class="crumb"><a href="index.html">Home</a> &rsaquo; About</p>
@@ -32,12 +34,12 @@ nav: about
     <div class="container">
       <div class="grid g2 rv-stagger">
         <div class="card">
-          <div class="ibadge">{{icon:eye}}</div>
+          <div class="ibadge">${icon("eye")}</div>
           <h3>Our vision</h3>
           <p>A healthy, fair society where vulnerable people and underserved communities can get good healthcare, social protection and real opportunities to live with dignity.</p>
         </div>
         <div class="card">
-          <div class="ibadge coral">{{icon:flag}}</div>
+          <div class="ibadge coral">${icon("flag")}</div>
           <h3>Our mission</h3>
           <p>To improve health and wellbeing through healthcare support, advocacy, community programs, strong partnerships and lasting social support for those who need it most.</p>
         </div>
@@ -68,10 +70,10 @@ nav: about
         <h2>What we&rsquo;re working toward</h2>
       </div>
       <div class="grid g2 rv-stagger">
-        <div class="card"><span class="card-num">1</span><div class="ibadge coral">{{icon:cross}}</div><h3>Better access to healthcare</h3><p>More people getting care and health information through outreach, prevention and direct medical support.</p></div>
-        <div class="card"><span class="card-num">2</span><div class="ibadge">{{icon:brain}}</div><h3>Support that lasts</h3><p>Counselling, rehabilitation and welfare for women, children, young people, older people and people with disabilities.</p></div>
-        <div class="card"><span class="card-num">3</span><div class="ibadge amber">{{icon:handshake}}</div><h3>Stronger partnerships</h3><p>Working with hospitals, government and charities to improve health and social outcomes together.</p></div>
-        <div class="card"><span class="card-num">4</span><div class="ibadge">{{icon:sprout}}</div><h3>Resilient communities</h3><p>Training, empowerment and evidence-based programs that keep improving lives long after we leave.</p></div>
+        <div class="card"><span class="card-num">1</span><div class="ibadge coral">${icon("cross")}</div><h3>Better access to healthcare</h3><p>More people getting care and health information through outreach, prevention and direct medical support.</p></div>
+        <div class="card"><span class="card-num">2</span><div class="ibadge">${icon("brain")}</div><h3>Support that lasts</h3><p>Counselling, rehabilitation and welfare for women, children, young people, older people and people with disabilities.</p></div>
+        <div class="card"><span class="card-num">3</span><div class="ibadge amber">${icon("handshake")}</div><h3>Stronger partnerships</h3><p>Working with hospitals, government and charities to improve health and social outcomes together.</p></div>
+        <div class="card"><span class="card-num">4</span><div class="ibadge">${icon("sprout")}</div><h3>Resilient communities</h3><p>Training, empowerment and evidence-based programs that keep improving lives long after we leave.</p></div>
       </div>
     </div>
   </section>
@@ -96,18 +98,20 @@ nav: about
     <div class="container">
       <div class="grid g2 rv-stagger">
         <a class="card" href="leadership.html">
-          <div class="ibadge">{{icon:people}}</div>
+          <div class="ibadge">${icon("people")}</div>
           <h3>Leadership &amp; board</h3>
           <p>Meet our founder and the seven trustees who oversee our work.</p>
-          <span class="text-link">Meet the team {{icon:arrow}}</span>
+          <span class="text-link">Meet the team ${icon("arrow")}</span>
         </a>
         <a class="card" href="financial-transparency.html">
-          <div class="ibadge coral">{{icon:file}}</div>
+          <div class="ibadge coral">${icon("file")}</div>
           <h3>Registration &amp; transparency</h3>
           <p>Our CAC and SCUML certificates, and how we handle money.</p>
-          <span class="text-link">See the papers {{icon:arrow}}</span>
+          <span class="text-link">See the papers ${icon("arrow")}</span>
         </a>
       </div>
     </div>
   </section>
 </main>
+`,
+});

@@ -1,8 +1,10 @@
-title: Leadership & Board of Trustees | The Balm Health Initiative Nigeria
-description: Meet the founder and Board of Trustees of The Balm Health Initiative and Social Intervention, and see how the organisation is governed and structured.
-nav: about
----
-<main id="main">
+import { page, art, icon } from "../build/page.js";
+
+export default page({
+  title: "Leadership & Board of Trustees | The Balm Health Initiative Nigeria",
+  description: "Meet the founder and Board of Trustees of The Balm Health Initiative and Social Intervention, and see how the organisation is governed and structured.",
+  nav: "about",
+  body: `<main id="main">
   <div class="page-hero">
     <div class="container">
       <p class="crumb"><a href="index.html">Home</a> &rsaquo; <a href="about.html">About</a> &rsaquo; Leadership</p>
@@ -17,7 +19,7 @@ nav: about
       <div class="person rv">
         <figure class="person-media">
           <div class="frame">
-            {{art:green:people}}
+            ${art("green", "people")}
             <img src="assets/images/founder_comfort_samuel.jpg" alt="Comfort Oluremilekun Samuel, Founder and Executive Director" width="644" height="654" loading="lazy" decoding="async">
           </div>
           <figcaption>
@@ -26,7 +28,7 @@ nav: about
           </figcaption>
         </figure>
         <div>
-          <span class="tag coral">{{icon:star}} Founder &amp; Executive Director</span>
+          <span class="tag coral">${icon("star")} Founder &amp; Executive Director</span>
           <h2 style="margin-top:16px">Comfort Oluremilekun Samuel</h2>
           <p class="lead">A Medical Social Worker and public servant with more than 35 years of experience supporting patients and families in Nigeria&rsquo;s public hospitals.</p>
           <p>She began her career in the Audit Department of the National Orthopaedic Hospital, Dala, Kano State, before moving to the National Orthopaedic Hospital, Igbobi, Lagos. There she rose through the Medical Social Services Department &mdash; providing counselling, patient advocacy and welfare support to vulnerable people.</p>
@@ -106,17 +108,17 @@ nav: about
 
       <div class="grid g3 rv-stagger" style="margin-top:60px">
         <div class="card">
-          <div class="ibadge">{{icon:file}}</div>
+          <div class="ibadge">${icon("file")}</div>
           <h3>Programs unit</h3>
           <p>Plans, runs and checks our programs, and works with communities and partners.</p>
         </div>
         <div class="card">
-          <div class="ibadge amber">{{icon:chart}}</div>
+          <div class="ibadge amber">${icon("chart")}</div>
           <h3>Monitoring &amp; learning</h3>
           <p>Collects data, measures results, writes reports and makes sure we learn from them.</p>
         </div>
         <div class="card">
-          <div class="ibadge coral">{{icon:scales}}</div>
+          <div class="ibadge coral">${icon("scales")}</div>
           <h3>Finance &amp; admin</h3>
           <p>Manages money, budgets, purchasing, assets and legal compliance.</p>
         </div>
@@ -124,3 +126,5 @@ nav: about
     </div>
   </section>
 </main>
+`,
+});

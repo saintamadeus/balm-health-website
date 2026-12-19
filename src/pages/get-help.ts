@@ -1,8 +1,10 @@
-title: Get Help | The Balm Health Initiative, Ota, Ogun State
-description: Facing illness, hospital bills or a hard time at home? Call or WhatsApp The Balm Health Initiative in Ota, Ogun State. Our help is free.
-nav: help
----
-<main id="main">
+import { page, icon, phone, tel, whatsapp } from "../build/page.js";
+
+export default page({
+  title: "Get Help | The Balm Health Initiative, Ota, Ogun State",
+  description: "Facing illness, hospital bills or a hard time at home? Call or WhatsApp The Balm Health Initiative in Ota, Ogun State. Our help is free.",
+  nav: "help",
+  body: `<main id="main">
   <div class="page-hero">
     <div class="container">
       <p class="crumb"><a href="index.html">Home</a> &rsaquo; Get Help</p>
@@ -29,21 +31,21 @@ nav: help
       </div>
       <div class="help-ways rv-stagger">
         <div class="help-way">
-          <div class="ibadge coral">{{icon:phone}}</div>
+          <div class="ibadge coral">${icon("phone")}</div>
           <h3>Call</h3>
-          <p class="help-num">{{phone}}</p>
+          <p class="help-num">${phone}</p>
           <p>Talk to someone on our team.</p>
-          <a class="btn btn-primary" href="{{tel}}">{{icon:phone}} Call now</a>
+          <a class="btn btn-primary" href="${tel}">${icon("phone")} Call now</a>
         </div>
         <div class="help-way">
-          <div class="ibadge">{{icon:whatsapp}}</div>
+          <div class="ibadge">${icon("whatsapp")}</div>
           <h3>WhatsApp</h3>
-          <p class="help-num">{{phone}}</p>
+          <p class="help-num">${phone}</p>
           <p>Send a message or a voice note. Good if a call doesn&rsquo;t go through.</p>
-          <a class="btn btn-green" href="{{whatsapp:Hello, I would like to ask The Balm for help.}}" rel="noopener">{{icon:whatsapp}} Open WhatsApp</a>
+          <a class="btn btn-green" href="${whatsapp("Hello, I would like to ask The Balm for help.")}" rel="noopener">${icon("whatsapp")} Open WhatsApp</a>
         </div>
         <div class="help-way">
-          <div class="ibadge amber">{{icon:pin}}</div>
+          <div class="ibadge amber">${icon("pin")}</div>
           <h3>Visit</h3>
           <p class="help-num">Ota, Ogun State</p>
           <p>Progressive Egbusi Community, off Oladele, Bells Drive, Ota.</p>
@@ -62,11 +64,11 @@ nav: help
           <p>We are a small, new organisation, so we can&rsquo;t help everyone &mdash; but every person who reaches out is listened to.</p>
         </div>
         <ul class="help-list rv-stagger">
-          <li>{{icon:cross}}<span>You or a family member is sick and can&rsquo;t afford treatment or a referral.</span></li>
-          <li>{{icon:bed}}<span>Someone is in hospital with little or no support from family.</span></li>
-          <li>{{icon:brain}}<span>You are struggling emotionally after illness, loss or a hard experience.</span></li>
-          <li>{{icon:basket}}<span>Your household can&rsquo;t cover food or basic needs this month.</span></li>
-          <li>{{icon:people}}<span>You care for an older person or someone living with a disability and need support.</span></li>
+          <li>${icon("cross")}<span>You or a family member is sick and can&rsquo;t afford treatment or a referral.</span></li>
+          <li>${icon("bed")}<span>Someone is in hospital with little or no support from family.</span></li>
+          <li>${icon("brain")}<span>You are struggling emotionally after illness, loss or a hard experience.</span></li>
+          <li>${icon("basket")}<span>Your household can&rsquo;t cover food or basic needs this month.</span></li>
+          <li>${icon("people")}<span>You care for an older person or someone living with a disability and need support.</span></li>
         </ul>
       </div>
     </div>
@@ -91,17 +93,17 @@ nav: help
     <div class="container">
       <div class="grid g3 rv-stagger">
         <div class="card">
-          <div class="ibadge">{{icon:handshake}}</div>
+          <div class="ibadge">${icon("handshake")}</div>
           <h3>Asking for someone else?</h3>
           <p>Hospitals, churches, mosques, neighbours and family can tell us about someone who needs help. Please ask that person first if they&rsquo;re happy for you to contact us.</p>
         </div>
         <div class="card">
-          <div class="ibadge coral">{{icon:shield}}</div>
+          <div class="ibadge coral">${icon("shield")}</div>
           <h3>Our help is free</h3>
           <p>We will <strong>never</strong> ask you to pay to receive help. If anyone claims to be from The Balm and asks you for money, don&rsquo;t pay &mdash; <a href="contact.html">tell us</a>.</p>
         </div>
         <div class="card">
-          <div class="ibadge amber">{{icon:lock}}</div>
+          <div class="ibadge amber">${icon("lock")}</div>
           <h3>Your story stays private</h3>
           <p>What you tell us is kept confidential. We never share your story or photo without your written permission. See our <a href="safeguarding-policy.html">safeguarding policy</a>.</p>
         </div>
@@ -109,3 +111,5 @@ nav: help
     </div>
   </section>
 </main>
+`,
+});

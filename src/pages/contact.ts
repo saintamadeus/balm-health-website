@@ -1,8 +1,10 @@
-title: Contact Us | The Balm Health Initiative, Ota, Ogun State
-description: Contact The Balm Health Initiative and Social Intervention in Ota, Ogun State — phone, email and a message form for volunteering, partnerships, gifts and safeguarding concerns.
-nav: contact
----
-<main id="main">
+import { page, email, icon, mailto, phone, tel, whatsapp } from "../build/page.js";
+
+export default page({
+  title: "Contact Us | The Balm Health Initiative, Ota, Ogun State",
+  description: "Contact The Balm Health Initiative and Social Intervention in Ota, Ogun State — phone, email and a message form for volunteering, partnerships, gifts and safeguarding concerns.",
+  nav: "contact",
+  body: `<main id="main">
   <div class="page-hero">
     <div class="container">
       <p class="crumb"><a href="index.html">Home</a> &rsaquo; Contact</p>
@@ -16,20 +18,20 @@ nav: contact
     <div class="container contact-grid">
       <div class="rv">
         <div class="cinfo">
-          <div class="ibadge">{{icon:pin}}</div>
+          <div class="ibadge">${icon("pin")}</div>
           <div><h2 class="h3">Visit</h2><p>Progressive Egbusi Community, off Oladele, Bells Drive, Ota, Ogun State, Nigeria</p></div>
         </div>
         <div class="cinfo">
-          <div class="ibadge coral">{{icon:phone}}</div>
-          <div><h2 class="h3">Call</h2><p><a href="{{tel}}">{{phone}}</a></p></div>
+          <div class="ibadge coral">${icon("phone")}</div>
+          <div><h2 class="h3">Call</h2><p><a href="${tel}">${phone}</a></p></div>
         </div>
         <div class="cinfo">
-          <div class="ibadge">{{icon:whatsapp}}</div>
-          <div><h2 class="h3">WhatsApp</h2><p><a href="{{whatsapp:Hello The Balm, }}" rel="noopener">Message us on WhatsApp</a><br><span class="muted">If a call doesn&rsquo;t go through, send a message here.</span></p></div>
+          <div class="ibadge">${icon("whatsapp")}</div>
+          <div><h2 class="h3">WhatsApp</h2><p><a href="${whatsapp("Hello The Balm,")}" rel="noopener">Message us on WhatsApp</a><br><span class="muted">If a call doesn&rsquo;t go through, send a message here.</span></p></div>
         </div>
         <div class="cinfo">
-          <div class="ibadge amber">{{icon:mail}}</div>
-          <div><h2 class="h3">Email</h2><p><a href="{{mailto}}">{{email}}</a></p></div>
+          <div class="ibadge amber">${icon("mail")}</div>
+          <div><h2 class="h3">Email</h2><p><a href="${mailto}">${email}</a></p></div>
         </div>
       </div>
 
@@ -66,9 +68,11 @@ nav: contact
           <textarea id="message" name="message" rows="6" required data-msg="Please write a message."></textarea>
           <span class="err"></span>
         </div>
-        <button type="submit" class="btn btn-primary" style="width:100%">Send message {{icon:send}}</button>
+        <button type="submit" class="btn btn-primary" style="width:100%">Send message ${icon("send")}</button>
         <div class="form-status" data-form-status role="status" aria-live="polite"></div>
       </form>
     </div>
   </section>
 </main>
+`,
+});

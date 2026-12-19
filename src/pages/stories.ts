@@ -1,8 +1,10 @@
-title: Stories & Updates | The Balm Health Initiative Nigeria
-description: News, milestones and stories from The Balm Health Initiative and Social Intervention — told honestly, with consent, and with real numbers.
-nav: stories
----
-<main id="main">
+import { page, icon } from "../build/page.js";
+
+export default page({
+  title: "Stories & Updates | The Balm Health Initiative Nigeria",
+  description: "News, milestones and stories from The Balm Health Initiative and Social Intervention — told honestly, with consent, and with real numbers.",
+  nav: "stories",
+  body: `<main id="main">
   <div class="page-hero">
     <div class="container">
       <p class="crumb"><a href="index.html">Home</a> &rsaquo; Stories</p>
@@ -19,29 +21,29 @@ nav: stories
           <span class="kicker">Our journey so far</span>
           <h2>From an idea to a registered organisation</h2>
           <p class="lead">Every step below is real and checkable. We&rsquo;ll keep adding to it.</p>
-          <a class="text-link" href="financial-transparency.html">See our registration papers {{icon:arrow}}</a>
+          <a class="text-link" href="financial-transparency.html">See our registration papers ${icon("arrow")}</a>
         </div>
         <ol class="timeline rv">
           <li>
-            <span class="tdot">{{icon:file}}</span>
+            <span class="tdot">${icon("file")}</span>
             <span class="date">17 November 2025</span>
             <h3>Registered with the CAC</h3>
             <p>The Balm is incorporated as Incorporated Trustees under Part F of CAMA 2020, with a seven-member Board of Trustees.</p>
           </li>
           <li>
-            <span class="tdot">{{icon:shield}}</span>
+            <span class="tdot">${icon("shield")}</span>
             <span class="date">18 December 2025</span>
             <h3>Registered with SCUML</h3>
             <p>We complete registration with the Special Control Unit Against Money Laundering under the EFCC, and obtain our Tax Identification Number.</p>
           </li>
           <li>
-            <span class="tdot">{{icon:globe}}</span>
+            <span class="tdot">${icon("globe")}</span>
             <span class="date">2026</span>
             <h3>Website goes live</h3>
             <p>We publish our programs, leadership, policies and certificates so anyone can check who we are before they give.</p>
           </li>
           <li class="next">
-            <span class="tdot">{{icon:flag}}</span>
+            <span class="tdot">${icon("flag")}</span>
             <span class="date">Coming next</span>
             <h3>Our first Reach the Sick visit</h3>
             <p>Our first hospital visit is being planned. When it happens, the story will appear right here.</p>
@@ -79,17 +81,17 @@ nav: stories
       </div>
       <div class="promise rv-stagger">
         <div class="card">
-          <div class="ibadge">{{icon:check}}</div>
+          <div class="ibadge">${icon("check")}</div>
           <h3>Consent first</h3>
           <p>No photo or story goes up without written permission &mdash; from a parent or guardian for children. Anyone can ask us to take theirs down.</p>
         </div>
         <div class="card">
-          <div class="ibadge coral">{{icon:heart}}</div>
+          <div class="ibadge coral">${icon("heart")}</div>
           <h3>Dignity, not pity</h3>
           <p>We show people as they are &mdash; strong, capable, going through a hard time. We change names when someone prefers privacy.</p>
         </div>
         <div class="card">
-          <div class="ibadge amber">{{icon:chart}}</div>
+          <div class="ibadge amber">${icon("chart")}</div>
           <h3>Real numbers</h3>
           <p>Every update says how many people were reached and what it cost. If something didn&rsquo;t work, we&rsquo;ll say that too.</p>
         </div>
@@ -113,10 +115,12 @@ nav: stories
             <input type="email" id="s-email" name="email" autocomplete="email" required data-msg="Please enter your email.">
             <span class="err"></span>
           </div>
-          <button type="submit" class="btn btn-dark">Keep me updated {{icon:send}}</button>
+          <button type="submit" class="btn btn-dark">Keep me updated ${icon("send")}</button>
           <div class="form-status" data-form-status role="status" aria-live="polite"></div>
         </form>
       </div>
     </div>
   </section>
 </main>
+`,
+});

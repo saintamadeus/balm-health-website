@@ -1,7 +1,3 @@
-/* THE BALM Health Initiative and Social Intervention — interaction layer
-   Compiled to assets/js/main.js by `npm run build`.
-   Loaded in <head> (small file) so the page knows JS is on before it paints.
-   This file is a plain browser script: no imports or exports. */
 (function () {
   "use strict";
 
@@ -15,7 +11,6 @@
     close: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg>',
   } as const;
 
-  /** Runs one feature. If it breaks, the error is logged and every other feature still runs. */
   const safely = (name: string, feature: () => void): void => {
     try {
       feature();
@@ -28,11 +23,10 @@
     Array.from(scope.querySelectorAll<T>(sel));
 
   document.addEventListener("DOMContentLoaded", () => {
-    let currentRef = ""; // filled by "gift reference", read by "copy buttons"
-
-    /* ---------- Reveal on scroll ---------- */
+    let currentRef = ""; 
+    
     safely("reveal", () => {
-      // Newer browsers fade blocks in by themselves (see style.css); nothing to do here.
+
       if (window.CSS && CSS.supports("animation-timeline: view()")) {
         root.classList.add("reveal-ready");
         return;
@@ -58,7 +52,6 @@
       }
     });
 
-    /* ---------- Images that fail to load: hide so the art panel behind shows ---------- */
     safely("image fallback", () => {
       $$<HTMLImageElement>(".frame img, .hero-photo img").forEach((img) => {
         const fail = () => img.classList.add("img-missing");
@@ -67,7 +60,6 @@
       });
     });
 
-    /* ---------- Back to top + mobile give bar + sticky header ---------- */
     safely("scroll ui", () => {
       const toTop = document.createElement("button");
       toTop.className = "to-top";
@@ -105,7 +97,6 @@
       onScroll();
     });
 
-    /* ---------- Mobile nav ---------- */
     safely("mobile nav", () => {
       const toggle = document.querySelector<HTMLButtonElement>(".nav-toggle");
       const nav = document.querySelector<HTMLElement>(".main-nav");
@@ -155,14 +146,12 @@
       }
     });
 
-    /* ---------- Footer year ---------- */
     safely("footer year", () => {
       $$("[data-year]").forEach((el) => {
         el.textContent = String(new Date().getFullYear());
       });
     });
 
-    /* ---------- Accordion ---------- */
     safely("accordion", () => {
       $$<HTMLButtonElement>(".acc-btn").forEach((btn, i) => {
         const panel = btn.nextElementSibling as HTMLElement | null;
@@ -188,7 +177,6 @@
       });
     });
 
-    /* ---------- Journey stepper (OPTRTE) — works like tabs ---------- */
     safely("journey tabs", () => {
       $$("[data-journey]").forEach((journey) => {
         const tabs = $$<HTMLButtonElement>('[role="tab"]', journey);
@@ -223,7 +211,6 @@
       });
     });
 
-    /* ---------- Certificate lightbox ---------- */
     safely("lightbox", () => {
       const certs = $$("[data-lightbox]");
       if (certs.length) {
@@ -274,10 +261,6 @@
       }
     });
 
-    /* ---------- Gift reference code ----------
-       Each visitor gets a short code (e.g. BALM-7KQ2) to put in the transfer
-       description. The same code is filled into the confirmation form, so the
-       team can match a bank alert to a person in seconds. */
     safely("gift reference", () => {
       const refEls = $$("[data-ref-code]");
       if (refEls.length) {
@@ -292,7 +275,6 @@
       }
     });
 
-    /* ---------- Copy to clipboard ---------- */
     safely("copy buttons", () => {
       const copyText = (val: string, done: () => void): void => {
         if (navigator.clipboard && window.isSecureContext) {
@@ -310,7 +292,6 @@
           document.execCommand("copy");
           done();
         } catch {
-          /* copying not allowed — nothing more we can do */
         }
         document.body.removeChild(ta);
       };
@@ -333,7 +314,6 @@
       });
     });
 
-    /* ---------- Prefill amount, contact reason and today's date ---------- */
     safely("prefill", () => {
       const params = new URLSearchParams(window.location.search);
       const amt = document.querySelector<HTMLInputElement>("[data-amount-field]");
@@ -356,7 +336,6 @@
       });
     });
 
-    /* ---------- Forms (Netlify Forms) with inline checks ---------- */
     safely("forms", () => {
       type Field = HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement;
       const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;

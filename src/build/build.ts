@@ -5,23 +5,23 @@
  *
  * 1. Copies everything in public/ (CSS, fonts, images, icons) as-is.
  * 2. Compiles src/client/main.ts into assets/js/main.js for the browser.
- * 3. Turns each file in src/pages/ into a full page (adds <head>, header, footer).
+ * 3. Turns each page in src/pages/ into a full HTML page (adds <head>, header, footer).
  * 4. Writes sitemap.xml, robots.txt and .well-known/security.txt.
  * 5. Checks every link and image on every page, and stops if one is broken.
  *
- * Each file in src/pages/ starts with a few "key: value" lines, then a line
- * with ---, then the page body. See README.md for the shortcodes.
+ * Each file in src/pages/ is a TypeScript file; see src/build/page.ts for how one looks.
+ * src/pages/about.ts becomes about.html.
  */
 import { createHash } from "node:crypto";
 import { cp, mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
-import { dirname, join, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { basename, dirname, join, resolve } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import ts from "typescript";
 
 import { EMAIL, SECURITY_TXT_EXPIRES, SITE, SITEMAP_PRIORITY } from "./config.js";
 import { footer, head, header, orgJsonLd, pageUrl, type PageMeta } from "./layout.js";
-import { expandShortcodes } from "./shortcodes.js";
+import type { PageSource } from "./page.js";
 
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const PAGES = join(ROOT, "src", "pages");
@@ -33,28 +33,22 @@ export interface Page {
   meta: PageMeta;
 }
 
-/** Splits a page source into its settings and its body. */
-export function parsePage(file: string, source: string): { meta: PageMeta; body: string } {
-  const text = source.replace(/\r\n/g, "\n"); // Windows line endings
-  const split = text.indexOf("\n---\n");
-  if (split === -1) throw new Error(`${file}: missing the "---" line after the page settings.`);
-
-  const fields: Record<string, string> = {};
-  for (const line of text.slice(0, split).trim().split("\n")) {
-    const colon = line.indexOf(":");
-    if (colon === -1) throw new Error(`${file}: settings line "${line}" needs a "key: value" form.`);
-    fields[line.slice(0, colon).trim()] = line.slice(colon + 1).trim();
-  }
-  for (const key of ["title", "description"] as const) {
-    if (!fields[key]) throw new Error(`${file}: missing "${key}:" at the top.`);
+/** Loads a page file from src/pages/ and checks it has what every page needs. */
+export async function loadPage(path: string): Promise<{ file: string; meta: PageMeta; body: string }> {
+  const name = basename(path);
+  const mod = (await import(pathToFileURL(path).href)) as { default?: PageSource };
+  const src = mod.default;
+  if (!src) throw new Error(`${name}: needs "export default page({ ... })".`);
+  for (const key of ["title", "description", "body"] as const) {
+    if (!src[key]?.trim()) throw new Error(`${name}: "${key}" is empty.`);
   }
   const meta: PageMeta = {
-    title: fields.title!,
-    description: fields.description!,
-    nav: fields.nav ?? "",
-    robots: fields.robots ?? "index, follow",
+    title: src.title,
+    description: src.description,
+    nav: src.nav,
+    robots: src.robots ?? "index, follow",
   };
-  return { meta, body: text.slice(split + 5) };
+  return { file: name.replace(/\.ts$/, ".html"), meta, body: src.body };
 }
 
 /** Removes <!-- notes --> so editing notes never reach the public site. */
@@ -93,15 +87,15 @@ async function buildClient(outDir: string): Promise<string> {
 }
 
 async function buildPages(outDir: string, versions: Record<string, string>): Promise<Page[]> {
-  const files = (await readdir(PAGES)).filter((f) => f.endsWith(".html")).sort();
+  const sources = (await readdir(PAGES)).filter((f) => f.endsWith(".ts")).sort();
   const pages: Page[] = [];
-  for (const file of files) {
-    const { meta, body } = parsePage(file, await readFile(join(PAGES, file), "utf8"));
+  for (const source of sources) {
+    const { file, meta, body } = await loadPage(join(PAGES, source));
     const extra = file === "index.html" ? orgJsonLd() : "";
     const html =
       head(meta, file, extra) +
       header(meta.nav) +
-      expandShortcodes(stripComments(body)) +
+      stripComments(body) +
       footer(meta.nav) +
       "\n</body>\n</html>\n";
     await writeFile(join(outDir, file), addAssetVersions(html, versions), "utf8");

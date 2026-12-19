@@ -1,8 +1,10 @@
-title: Safeguarding & Child Protection Policy | The Balm NGO Nigeria
-description: How The Balm Health Initiative protects children and vulnerable people across every program, and how to report a concern.
-nav: legal
----
-<main id="main">
+import { page, email, mailto } from "../build/page.js";
+
+export default page({
+  title: "Safeguarding & Child Protection Policy | The Balm NGO Nigeria",
+  description: "How The Balm Health Initiative protects children and vulnerable people across every program, and how to report a concern.",
+  nav: "legal",
+  body: `<main id="main">
   <div class="page-hero">
     <div class="container">
       <p class="crumb"><a href="index.html">Home</a> &rsaquo; Safeguarding</p>
@@ -17,7 +19,7 @@ nav: legal
       <p class="updated">Last updated: 22 November 2026</p>
 
       <div class="callout coral">
-        <p>If you are worried that a child or vulnerable person has been harmed by anyone connected to our work, email <a href="{{mailto}}">{{email}}</a> with &ldquo;Safeguarding&rdquo; in the subject.</p>
+        <p>If you are worried that a child or vulnerable person has been harmed by anyone connected to our work, email <a href="${mailto}">${email}</a> with &ldquo;Safeguarding&rdquo; in the subject.</p>
       </div>
 
       <p>We work directly with women, children, young people, older people and people with disabilities. Protecting the safety, dignity and wellbeing of everyone we serve &mdash; and everyone who works with us &mdash; comes first.</p>
@@ -44,3 +46,5 @@ nav: legal
     </div>
   </section>
 </main>
+`,
+});

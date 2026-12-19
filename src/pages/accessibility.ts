@@ -1,8 +1,10 @@
-title: Accessibility Statement | The Balm Health Initiative Nigeria
-description: Our commitment to making this website usable by everyone, including people who use screen readers or keyboards, and how to report a problem.
-nav: legal
----
-<main id="main">
+import { page, email, mailto, phone } from "../build/page.js";
+
+export default page({
+  title: "Accessibility Statement | The Balm Health Initiative Nigeria",
+  description: "Our commitment to making this website usable by everyone, including people who use screen readers or keyboards, and how to report a problem.",
+  nav: "legal",
+  body: `<main id="main">
   <div class="page-hero">
     <div class="container">
       <p class="crumb"><a href="index.html">Home</a> &rsaquo; Accessibility</p>
@@ -31,7 +33,9 @@ nav: legal
       <p>This is a careful, good-faith effort &mdash; not a claim of full compliance. Automated scanners catch many problems, but not all of them. We have not yet tested every page by hand with a screen reader. That is on our list, and we&rsquo;ll update this page when it&rsquo;s done.</p>
 
       <h2>Tell us about a problem</h2>
-      <p>If something on this site is hard to use, email <a href="{{mailto}}">{{email}}</a> or call {{phone}}. Tell us the page and what happened, and we&rsquo;ll fix it.</p>
+      <p>If something on this site is hard to use, email <a href="${mailto}">${email}</a> or call ${phone}. Tell us the page and what happened, and we&rsquo;ll fix it.</p>
     </div>
   </section>
 </main>
+`,
+});

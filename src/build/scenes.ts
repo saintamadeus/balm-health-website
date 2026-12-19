@@ -1,5 +1,5 @@
 /**
- * Small drawn scenes for the programs, used with {{scene:NAME:Label}}.
+ * Small drawn scenes for the programs, used in pages with scene("name", "Label").
  * They stand in for photos until real (consented) photos exist. No people are drawn,
  * so nothing pretends to show a real person or event.
  * Each is an inline SVG (a few KB, no download), drawn on a 400 × 300 canvas.
@@ -140,8 +140,8 @@ export function isSceneName(name: string): name is SceneName {
 }
 
 /** A drawn scene filling its frame, with an optional small label in the corner. */
-export function scene(name: string, label = ""): string {
-  if (!isSceneName(name)) {
+export function scene(name: SceneName, label = ""): string {
+  if (!isSceneName(name as string)) {
     throw new Error(`Unknown scene "${name}". Use one of: ${Object.keys(scenes).join(", ")}.`);
   }
   const { label: alt, svg } = scenes[name];

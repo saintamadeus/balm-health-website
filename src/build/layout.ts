@@ -1,7 +1,7 @@
 import { EMAIL, FACEBOOK, NAV, ORG, PHONE, PHONE_TEL, SITE, whatsappLink } from "./config.js";
 import { icon } from "./icons.js";
 
-/** The settings written at the top of each file in src/pages/. */
+/** A page's settings, from its file in src/pages/. */
 export interface PageMeta {
   title: string;
   description: string;

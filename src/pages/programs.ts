@@ -1,8 +1,10 @@
-title: Our Programs | Reach the Sick, OPTRTE & The Balm Basket | The Balm
-description: How The Balm helps: hospital visits through Reach the Sick, the OPTRTE crisis-to-independence program, The Balm Basket family support, and five areas of health and social work in Nigeria.
-nav: programs
----
-<main id="main">
+import { page, icon, scene } from "../build/page.js";
+
+export default page({
+  title: "Our Programs | Reach the Sick, OPTRTE & The Balm Basket | The Balm",
+  description: "How The Balm helps: hospital visits through Reach the Sick, the OPTRTE crisis-to-independence program, The Balm Basket family support, and five areas of health and social work in Nigeria.",
+  nav: "programs",
+  body: `<main id="main">
   <div class="page-hero">
     <div class="container">
       <p class="crumb"><a href="index.html">Home</a> &rsaquo; Programs</p>
@@ -24,9 +26,9 @@ nav: programs
     <div class="container">
 
       <article class="feature rv" id="reach-the-sick">
-        <div class="feature-media"><div class="frame">{{scene:hospital:Hospital visits}}</div></div>
+        <div class="feature-media"><div class="frame">${scene("hospital", "Hospital visits")}</div></div>
         <div class="feature-body">
-          <div class="meta-row"><span class="tag coral">{{icon:calendar}} Four times a year</span></div>
+          <div class="meta-row"><span class="tag coral">${icon("calendar")} Four times a year</span></div>
           <h2 class="feature-title">Reach the Sick</h2>
           <p class="sub">Because no one should recover alone.</p>
           <p>Four times a year, our team visits people admitted in hospital &mdash; those facing long treatment, few visitors, or a ward far from home.</p>
@@ -36,9 +38,9 @@ nav: programs
       </article>
 
       <article class="feature flip rv" id="optrte">
-        <div class="feature-media"><div class="frame">{{scene:journey:Crisis to independence}}</div></div>
+        <div class="feature-media"><div class="frame">${scene("journey", "Crisis to independence")}</div></div>
         <div class="feature-body">
-          <div class="meta-row"><span class="tag">{{icon:refresh}} Full-cycle program</span></div>
+          <div class="meta-row"><span class="tag">${icon("refresh")} Full-cycle program</span></div>
           <h2 class="feature-title">OPTRTE</h2>
           <p class="sub">Operation Pick, Treat, Rehabilitate, Teach &amp; Empower.</p>
           <p>Our most intensive program. Instead of offering relief and moving on, OPTRTE carries one person all the way from crisis to earning a living.</p>
@@ -48,11 +50,11 @@ nav: programs
 
       <div class="journey light rv" data-journey style="margin-top:clamp(40px,5vw,64px)">
         <ul class="journey-steps" role="tablist" aria-label="The five stages of OPTRTE">
-          <li role="presentation"><button role="tab" id="pt-1" aria-controls="pp-1" aria-selected="true"><span class="dot">{{icon:search}}</span><span class="txt"><span class="num">01</span><span class="lbl">Pick</span></span></button></li>
-          <li role="presentation"><button role="tab" id="pt-2" aria-controls="pp-2" aria-selected="false" tabindex="-1"><span class="dot">{{icon:steth}}</span><span class="txt"><span class="num">02</span><span class="lbl">Treat</span></span></button></li>
-          <li role="presentation"><button role="tab" id="pt-3" aria-controls="pp-3" aria-selected="false" tabindex="-1"><span class="dot">{{icon:refresh}}</span><span class="txt"><span class="num">03</span><span class="lbl">Rehabilitate</span></span></button></li>
-          <li role="presentation"><button role="tab" id="pt-4" aria-controls="pp-4" aria-selected="false" tabindex="-1"><span class="dot">{{icon:book}}</span><span class="txt"><span class="num">04</span><span class="lbl">Teach</span></span></button></li>
-          <li role="presentation"><button role="tab" id="pt-5" aria-controls="pp-5" aria-selected="false" tabindex="-1"><span class="dot">{{icon:briefcase}}</span><span class="txt"><span class="num">05</span><span class="lbl">Empower</span></span></button></li>
+          <li role="presentation"><button role="tab" id="pt-1" aria-controls="pp-1" aria-selected="true"><span class="dot">${icon("search")}</span><span class="txt"><span class="num">01</span><span class="lbl">Pick</span></span></button></li>
+          <li role="presentation"><button role="tab" id="pt-2" aria-controls="pp-2" aria-selected="false" tabindex="-1"><span class="dot">${icon("steth")}</span><span class="txt"><span class="num">02</span><span class="lbl">Treat</span></span></button></li>
+          <li role="presentation"><button role="tab" id="pt-3" aria-controls="pp-3" aria-selected="false" tabindex="-1"><span class="dot">${icon("refresh")}</span><span class="txt"><span class="num">03</span><span class="lbl">Rehabilitate</span></span></button></li>
+          <li role="presentation"><button role="tab" id="pt-4" aria-controls="pp-4" aria-selected="false" tabindex="-1"><span class="dot">${icon("book")}</span><span class="txt"><span class="num">04</span><span class="lbl">Teach</span></span></button></li>
+          <li role="presentation"><button role="tab" id="pt-5" aria-controls="pp-5" aria-selected="false" tabindex="-1"><span class="dot">${icon("briefcase")}</span><span class="txt"><span class="num">05</span><span class="lbl">Empower</span></span></button></li>
         </ul>
         <div class="journey-panel show" role="tabpanel" id="pp-1" aria-labelledby="pt-1"><h3>Pick</h3><p>We identify and take in an individual in urgent need &mdash; chosen at random so the overlooked are not passed over again.</p></div>
         <div class="journey-panel" role="tabpanel" id="pp-2" aria-labelledby="pt-2" hidden><h3>Treat</h3><p>We provide the medical care their condition requires, start to finish.</p></div>
@@ -62,9 +64,9 @@ nav: programs
       </div>
 
       <article class="feature rv" id="balm-basket" style="margin-top:clamp(64px,8vw,110px)">
-        <div class="feature-media"><div class="frame">{{scene:basket:Family support}}</div></div>
+        <div class="feature-media"><div class="frame">${scene("basket", "Family support")}</div></div>
         <div class="feature-body">
-          <div class="meta-row"><span class="tag amber">{{icon:clock}} Ongoing</span></div>
+          <div class="meta-row"><span class="tag amber">${icon("clock")} Ongoing</span></div>
           <h2 class="feature-title">The Balm Basket</h2>
           <p class="sub">For households under quiet strain.</p>
           <p>Not every need looks like a medical emergency. Sometimes it&rsquo;s food on the table, a broken home, or simply getting through the month.</p>
@@ -73,9 +75,9 @@ nav: programs
       </article>
 
       <article class="feature flip rv" id="summit">
-        <div class="feature-media"><div class="frame">{{scene:summit:Annual review}}</div></div>
+        <div class="feature-media"><div class="frame">${scene("summit", "Annual review")}</div></div>
         <div class="feature-body">
-          <div class="meta-row"><span class="tag">{{icon:calendar}} Once a year &middot; By invitation</span></div>
+          <div class="meta-row"><span class="tag">${icon("calendar")} Once a year &middot; By invitation</span></div>
           <h2 class="feature-title">The Balm Summit</h2>
           <p class="sub">Where we hold ourselves to account.</p>
           <p>At the close of each year, our Board of Trustees and invited guests review the year honestly &mdash; what was delivered, what fell short, and what must change.</p>
@@ -96,29 +98,29 @@ nav: programs
       <div class="grid g2 rv" data-acc-group style="align-items:start">
         <div>
           <div class="acc">
-            <button class="acc-btn" type="button"><span style="display:flex;gap:14px;align-items:center"><span class="ibadge coral" style="margin:0;width:42px;height:42px;border-radius:12px">{{icon:pulse}}</span>Public health &amp; prevention</span>{{icon:plus}}</button>
+            <button class="acc-btn" type="button"><span style="display:flex;gap:14px;align-items:center"><span class="ibadge coral" style="margin:0;width:42px;height:42px;border-radius:12px">${icon("pulse")}</span>Public health &amp; prevention</span>${icon("plus")}</button>
             <div class="acc-panel"><div class="acc-panel-inner"><p>Health education, awareness campaigns, screenings and outreach that help people seek care early and avoid preventable illness &mdash; including hygiene, nutrition, and mother-and-child health.</p></div></div>
           </div>
           <div class="acc">
-            <button class="acc-btn" type="button"><span style="display:flex;gap:14px;align-items:center"><span class="ibadge" style="margin:0;width:42px;height:42px;border-radius:12px">{{icon:cross}}</span>Healthcare support</span>{{icon:plus}}</button>
+            <button class="acc-btn" type="button"><span style="display:flex;gap:14px;align-items:center"><span class="ibadge" style="margin:0;width:42px;height:42px;border-radius:12px">${icon("cross")}</span>Healthcare support</span>${icon("plus")}</button>
             <div class="acc-panel"><div class="acc-panel-inner"><p>Medical assistance, referrals and links to hospitals for people blocked from care by cost, distance or circumstance.</p></div></div>
           </div>
           <div class="acc">
-            <button class="acc-btn" type="button"><span style="display:flex;gap:14px;align-items:center"><span class="ibadge amber" style="margin:0;width:42px;height:42px;border-radius:12px">{{icon:brain}}</span>Mental health &amp; emotional support</span>{{icon:plus}}</button>
+            <button class="acc-btn" type="button"><span style="display:flex;gap:14px;align-items:center"><span class="ibadge amber" style="margin:0;width:42px;height:42px;border-radius:12px">${icon("brain")}</span>Mental health &amp; emotional support</span>${icon("plus")}</button>
             <div class="acc-panel"><div class="acc-panel-inner"><p>Counselling, trauma-aware community support, rehabilitation and help returning to normal life after illness or crisis.</p></div></div>
           </div>
         </div>
         <div>
           <div class="acc">
-            <button class="acc-btn" type="button"><span style="display:flex;gap:14px;align-items:center"><span class="ibadge" style="margin:0;width:42px;height:42px;border-radius:12px">{{icon:people}}</span>Women, children &amp; vulnerable groups</span>{{icon:plus}}</button>
+            <button class="acc-btn" type="button"><span style="display:flex;gap:14px;align-items:center"><span class="ibadge" style="margin:0;width:42px;height:42px;border-radius:12px">${icon("people")}</span>Women, children &amp; vulnerable groups</span>${icon("plus")}</button>
             <div class="acc-panel"><div class="acc-panel-inner"><p>Protection and support for women, children, young people, older people and people living with disabilities &mdash; including help for struggling households.</p></div></div>
           </div>
           <div class="acc">
-            <button class="acc-btn" type="button"><span style="display:flex;gap:14px;align-items:center"><span class="ibadge coral" style="margin:0;width:42px;height:42px;border-radius:12px">{{icon:sprout}}</span>Community development</span>{{icon:plus}}</button>
+            <button class="acc-btn" type="button"><span style="display:flex;gap:14px;align-items:center"><span class="ibadge coral" style="margin:0;width:42px;height:42px;border-radius:12px">${icon("sprout")}</span>Community development</span>${icon("plus")}</button>
             <div class="acc-panel"><div class="acc-panel-inner"><p>Life-skills training, small-business support and relief in emergencies, built with local leaders so the community owns the result.</p></div></div>
           </div>
           <div class="acc">
-            <button class="acc-btn" type="button"><span style="display:flex;gap:14px;align-items:center"><span class="ibadge amber" style="margin:0;width:42px;height:42px;border-radius:12px">{{icon:chart}}</span>Measuring what works</span>{{icon:plus}}</button>
+            <button class="acc-btn" type="button"><span style="display:flex;gap:14px;align-items:center"><span class="ibadge amber" style="margin:0;width:42px;height:42px;border-radius:12px">${icon("chart")}</span>Measuring what works</span>${icon("plus")}</button>
             <div class="acc-panel"><div class="acc-panel-inner"><p>We record who we help and what changes, before and after each program, so our impact is measured &mdash; not just claimed.</p></div></div>
           </div>
         </div>
@@ -134,17 +136,17 @@ nav: programs
       </div>
       <div class="grid g3 rv-stagger">
         <div class="card">
-          <div class="ibadge">{{icon:people}}</div>
+          <div class="ibadge">${icon("people")}</div>
           <h3>We listen first</h3>
           <p>Every program starts with community leaders and the people affected &mdash; what they need, not what we assume.</p>
         </div>
         <div class="card">
-          <div class="ibadge amber">{{icon:handshake}}</div>
+          <div class="ibadge amber">${icon("handshake")}</div>
           <h3>We work with others</h3>
           <p>Hospitals, government agencies and other charities help us reach further than we could alone.</p>
         </div>
         <div class="card">
-          <div class="ibadge coral">{{icon:chart}}</div>
+          <div class="ibadge coral">${icon("chart")}</div>
           <h3>We report back</h3>
           <p>We track results and publish them, including what didn&rsquo;t work, at our annual Balm Summit and online.</p>
         </div>
@@ -160,10 +162,12 @@ nav: programs
           <p>Fund a program, lend your skills, or partner with us to reach more people.</p>
         </div>
         <div class="cta-actions">
-          <a class="btn btn-light" href="donate.html">{{icon:heart}} Donate</a>
+          <a class="btn btn-light" href="donate.html">${icon("heart")} Donate</a>
           <a class="btn btn-ghost-light" href="get-involved.html">Volunteer or partner</a>
         </div>
       </div>
     </div>
   </section>
 </main>
+`,
+});
