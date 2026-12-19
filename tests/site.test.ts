@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 import { build, findBrokenLinks, type Page } from "../src/build/build.js";
-import { NAV, SITE } from "../src/build/config.js";
+import { FACEBOOK, INSTAGRAM, NAV, SITE } from "../src/build/config.js";
 
 let out = "";
 let pages: Page[] = [];
@@ -29,6 +29,16 @@ describe("the whole site", () => {
 
   test("has no broken links or images", async () => {
     assert.deepEqual(await findBrokenLinks(out), []);
+  });
+
+  test("the 404 page works at any address, so its links and files start from the site root", () => {
+    const text = html.get("404.html") ?? "";
+    const local = Array.from(text.matchAll(/\s(?:href|src)="([^"]*)"/g), (m) => m[1]!).filter(
+      (url) => !/^(https?:|mailto:|tel:|sms:|data:|#)/.test(url),
+    );
+    assert.ok(local.length > 10, "404 page has too few links to check");
+    for (const url of local) assert.ok(url.startsWith("/"), `404.html: "${url}" breaks at /some/old/page`);
+    assert.ok(!(html.get("about.html") ?? "").includes('href="/about.html"'), "only the 404 page should change");
   });
 
   test("every menu link points at a real page", () => {
@@ -92,8 +102,8 @@ describe("every page", () => {
 
   test("loads CSS and JS with a fingerprint so updates show up straight away", () => {
     for (const [file, text] of html) {
-      assert.match(text, /href="assets\/css\/style\.css\?v=[0-9a-f]{10}"/, file);
-      assert.match(text, /src="assets\/js\/main\.js\?v=[0-9a-f]{10}"/, file);
+      assert.match(text, /href="\/?assets\/css\/style\.css\?v=[0-9a-f]{10}"/, file);
+      assert.match(text, /src="\/?assets\/js\/main\.js\?v=[0-9a-f]{10}"/, file);
     }
   });
 
@@ -176,7 +186,20 @@ describe("help and contact details", () => {
       assert.match(footer, /href="tel:/, `${file}: footer phone`);
       assert.match(footer, /href="https:\/\/wa\.me\//, `${file}: footer WhatsApp`);
       assert.match(footer, /href="mailto:/, `${file}: footer email`);
+      if (FACEBOOK) assert.ok(footer.includes(`href="${FACEBOOK}"`), `${file}: footer Facebook`);
+      if (INSTAGRAM) assert.ok(footer.includes(`href="${INSTAGRAM}"`), `${file}: footer Instagram`);
     }
+  });
+
+  test("the Contact page lists our Facebook and Instagram pages", () => {
+    const contact = html.get("contact.html") ?? "";
+    const main = contact.slice(contact.indexOf("<main"), contact.indexOf("</main>"));
+    for (const link of [FACEBOOK, INSTAGRAM].filter(Boolean)) assert.ok(main.includes(`href="${link}"`), link);
+  });
+
+  test("Google is told about our Facebook and Instagram pages", () => {
+    const home = html.get("index.html") ?? "";
+    for (const link of [FACEBOOK, INSTAGRAM].filter(Boolean)) assert.ok(home.includes(`"${link}"`), link);
   });
 
   test("the floating WhatsApp button is on Get Help and Contact only", () => {

@@ -1,8 +1,8 @@
-import { page, email, icon, mailto, phone, tel, whatsapp } from "../build/page.js";
+import { page, email, icon, mailto, phone, socialLinks, tel, whatsapp } from "../build/page.js";
 
 export default page({
   title: "Contact Us | The Balm Health Initiative, Ota, Ogun State",
-  description: "Contact The Balm Health Initiative and Social Intervention in Ota, Ogun State — phone, email and a message form for volunteering, partnerships, gifts and safeguarding concerns.",
+  description: "Contact The Balm Health Initiative and Social Intervention in Ota, Ogun State — phone, WhatsApp, email and a message form for questions, volunteering, partnerships and gifts.",
   nav: "contact",
   body: `<main id="main">
   <div class="page-hero">
@@ -10,7 +10,7 @@ export default page({
       <p class="crumb"><a href="index.html">Home</a> &rsaquo; Contact</p>
       <span class="kicker">Contact</span>
       <h1>Let&rsquo;s <em>talk</em></h1>
-      <p class="lead">Questions, volunteering, partnerships, or a safeguarding concern &mdash; reach our team in Ota directly. We reply within a few working days.</p>
+      <p class="lead">Questions, volunteering, partnerships or gifts &mdash; reach our team in Ota directly. We reply within a few working days.</p>
     </div>
   </div>
 
@@ -32,7 +32,15 @@ export default page({
         <div class="cinfo">
           <div class="ibadge amber">${icon("mail")}</div>
           <div><h2 class="h3">Email</h2><p><a href="${mailto}">${email}</a></p></div>
-        </div>
+        </div>${
+          socialLinks()
+            ? `
+        <div class="cinfo">
+          <div class="ibadge coral">${icon("instagram")}</div>
+          <div><h2 class="h3">Follow us</h2><p class="social-links">${socialLinks()}</p></div>
+        </div>`
+            : ""
+        }
       </div>
 
       <form class="panel rv" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-form
@@ -59,7 +67,6 @@ export default page({
             <option>Volunteering</option>
             <option>Partnership</option>
             <option>A gift or donation</option>
-            <option>Safeguarding concern</option>
             <option>Media or press</option>
           </select>
         </div>

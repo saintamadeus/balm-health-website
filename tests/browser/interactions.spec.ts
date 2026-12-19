@@ -1,5 +1,6 @@
 /** Clicks through the interactive parts the way a visitor would. */
 import { expect, test } from "@playwright/test";
+import { EMAIL } from "../../src/build/config.js";
 
 test("OPTRTE steps switch with a click and with arrow keys", async ({ page }) => {
   await page.goto("/index.html");
@@ -79,4 +80,34 @@ test("WhatsApp button floats on Get Help with a message ready to send", async ({
   const wa = page.locator(".wa-float");
   await expect(wa).toBeVisible();
   await expect(wa).toHaveAttribute("href", /^https:\/\/wa\.me\/234\d+\?text=/);
+});
+
+test("after a gift form is sent, it is clean and ready again", async ({ page }) => {
+  await page.route("/", (route) =>
+    route.request().method() === "POST" ? route.fulfill({ status: 200, body: "ok" }) : route.continue(),
+  );
+  await page.goto("/donate.html");
+  const date = await page.locator("#g-date").inputValue();
+  const ref = await page.locator("#g-ref").inputValue();
+  await page.locator("#g-name").fill("Ade Test");
+  await page.locator("#g-email").fill("ade@example.com");
+  await page.locator("#g-amount").fill("5000");
+  await page.locator('form[name="gift-confirmation"] button[type="submit"]').click();
+  await expect(page.locator("[data-form-status]")).toHaveClass(/success/);
+  await expect(page.locator("#g-name")).toHaveValue("");
+  await expect(page.locator("#g-name")).not.toHaveClass(/is-valid/);
+  await expect(page.locator("#g-date")).toHaveValue(date);
+  await expect(page.locator("#g-ref")).toHaveValue(ref);
+});
+
+test("if sending fails, the visitor is told which email to use", async ({ page }) => {
+  await page.route("/", (route) =>
+    route.request().method() === "POST" ? route.fulfill({ status: 500, body: "" }) : route.continue(),
+  );
+  await page.goto("/contact.html");
+  await page.locator("#name").fill("Ade Test");
+  await page.locator("#email").fill("ade@example.com");
+  await page.locator("#message").fill("Hello there");
+  await page.locator('form[name="contact"] button[type="submit"]').click();
+  await expect(page.locator("[data-form-status]")).toContainText(EMAIL);
 });

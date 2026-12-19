@@ -31,6 +31,9 @@ export const WHATSAPP = "2349078524319";
 /** Facebook page address. Leave empty ("") to hide the Facebook link everywhere. */
 export const FACEBOOK = "https://www.facebook.com/profile.php?id=61584213399979";
 
+/** Instagram page address. Leave empty ("") to hide the Instagram link everywhere. */
+export const INSTAGRAM = "https://www.instagram.com/thebalm_initiative/";
+
 
 /** A WhatsApp chat link, optionally with a message already typed in for the visitor. */
 export function whatsappLink(message = ""): string {
