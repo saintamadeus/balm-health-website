@@ -1,8 +1,3 @@
-/**
- * Builds the whole site into a temporary folder and checks every page.
- * These are the mistakes that are easy to make when editing a page by hand.
- * Run: npm test
- */
 import { before, describe, test } from "node:test";
 import assert from "node:assert/strict";
 import { mkdtemp, readdir, readFile } from "node:fs/promises";
